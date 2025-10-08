@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TN Store - Streetwear</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 1. Đảm bảo bạn đã thêm CSS của Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+        <!-- 1. Logo (bên trái) -->
+        <a href="index.html" class="header__logo">
+            <img src="../img/LOGO1.JPG" alt="Logo TN Store">
+        </a>
+
+        <!-- 2. Navbar (ở giữa) -->
+        <nav class="header__nav">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="Hoodie.html">HOODIE</a></li>
+                <li><a href="Polo.html">POLO</a></li>
+                <li><a href="Shirt.html">SHIRT</a></li>
+                <li><a href="#footer-section">Giới thiệu</a></li>
+            </ul>
+        </nav>
+
+        <!-- 3. Các biểu tượng chức năng (bên phải) -->
+        <div class="header__actions">
+            <div class="header__search-container">
+                <a href="#" aria-label="Tìm kiếm" id="search-icon"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <div class="header__search-form" id="search-form">
+                    <input type="search" id="search-input" placeholder="Tìm kiếm...">
+                </div>
+            </div>
+         
+            <a href="cart.html" aria-label="Giỏ hàng" class="header__cart-icon"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count">0</span></a>
+            <a href="account.html" aria-label="Tài khoản"><i class="fa-regular fa-user"></i></a>
+        </div>
+    </div>
+  </header>
+  <section class="banner video-banner">
+    <!-- Video nền -->
+    <video autoplay loop muted playsinline poster="../img/banner/anhnen.jpg" class="banner__video">
+      <!-- Thay thế bằng đường dẫn video của bạn -->
+      <source src="../img/video/0930.mp4" type="video/mp4">
+      
+      Trình duyệt của bạn không hỗ trợ thẻ video.
+    </video>
+    <!-- Lớp phủ nội dung -->
+    <div class="banner__content">
+      <h1 class="banner__title">FREEFALL W25</h1>
+      <p class="banner__subtitle">Khám há bộ sưu tập mới nhất của chúng tôi.</p>
+      <a href="FREEFALLW25.html" class="btn-primary">Mua ngay</a>
+    </div>
+  </section>
+
+  <!-- 4.1SẢN PHẨM MỚI -->
+  <section class="products">
+    <h2 class="animate-on-scroll">Sản phẩm mới</h2>
+    <div class="product-slider-container animate-on-scroll">
+      <button class="slider-btn prev-btn" aria-label="Sản phẩm trước"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="product-grid">
+        <!-- Sản phẩm 1 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=P001" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/quan1.jpg" alt="Quần BADHABITS - Mặt trước" loading="lazy" width="240" height="240">
+              <img class="img-back" src="../img/quan1s.jpg" alt="Quần BADHABITS - Mặt sau" loading="lazy" width="240" height="240">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>NON STANDARD REGULAR TEE</h3>
+            <p class="price">280.000đ</p>
+            <button class="add-to-cart" data-id="P001" data-name="NON STANDARD REGULAR TEE" data-price="280000" data-image="../img/quan1.jpg">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 2 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=P002" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/TOO.BAD.FLANNEL.SHIRT.JPG" alt="Áo Flannel - Mặt trước" loading="lazy" width="240" height="240">
+              <img class="img-back" src="../img/TOOBADFLANNELSHIRT2.JPG" alt="Áo Flannel - Mặt sau" loading="lazy" width="240" height="240">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>TOO.BAD.FLANNEL SHIRT</h3>
+            <p class="price">450.000đ</p>
+            <button class="add-to-cart" data-id="P002" data-name="TOO.BAD.FLANNEL SHIRT" data-price="450000" data-image="../img/TOO.BAD.FLANNEL.SHIRT.JPG">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 3 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=P003" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/aococ.jpg" alt="Áo cộc tay - Mặt trước" loading="lazy" width="240" height="240">
+              <img class="img-back" src="../img/aococ1.jpg" alt="Áo cộc tay - Mặt sau" loading="lazy" width="240" height="240">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>BASIC LOGO TEE</h3>
+            <p class="price">250.000đ</p>
+            <button class="add-to-cart" data-id="P003" data-name="BASIC LOGO TEE" data-price="250000" data-image="../img/aococ.jpg">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 4 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=P004" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/aoxanh.jpg" alt="Sản phẩm 4 - Mặt trước" loading="lazy" width="240" height="240">
+              <img class="img-back" src="../img/aoxanh1.jpg" alt="Sản phẩm 4 - Mặt sau" loading="lazy" width="240" height="240">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>NEW ARRIVAL HOODIE</h3>
+            <p class="price">550.000đ</p>
+            <button class="add-to-cart" data-id="P004" data-name="NEW ARRIVAL HOODIE" data-price="550000" data-image="../img/aoxanh.jpg">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 5 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=P005" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/aocrop.jpg" alt="Sản phẩm 5 - Mặt trước">
+              <img class="img-back" src="../img/aocrop1.jpg" alt="Sản phẩm 5 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>STREET STYLE JACKET</h3>
+            <p class="price">680.000đ</p>
+            <button class="add-to-cart" data-id="P005" data-name="STREET STYLE JACKET" data-price="680000" data-image="../img/aocrop.jpg">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+        <!-- Thêm nhiều sản phẩm khác tương tự ở đây -->
+
+        <div class="product-card">
+          <a href="product-detail.html?id=P006" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/ao4.jpg" alt="Sản phẩm 6 - Mặt trước">
+              <img class="img-back" src="../img/ao4sau.jpg" alt="Sản phẩm 6 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>STREET STYLE JACKET</h3>
+            <p class="price">680.000đ</p>
+            <button class="add-to-cart" data-id="P006" data-name="STREET STYLE JACKET" data-price="680000" data-image="../img/ao4.jpg">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 7 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=P007" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/ao3trc.jpg" alt="Sản phẩm 7 - Mặt trước">
+              <img class="img-back" src="../img/ao3sau.jpg" alt="Sản phẩm 7 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>NEW ITEM 7</h3>
+            <p class="price">300.000đ</p>
+            <button class="add-to-cart" data-id="P007" data-name="NEW ITEM 7" data-price="300000" data-image="../img/ao3trc.jpg">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 8 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=P008" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/AoHongHaiNhi.jpg" alt="Sản phẩm 8 - Mặt trước">
+              <img class="img-back" src="../img/Honghainhisau.jpg" alt="Sản phẩm 8 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>NEW ITEM 8</h3>
+            <p class="price">320.000đ</p>
+            <button class="add-to-cart" data-id="P008" data-name="NEW ITEM 8" data-price="320000" data-image="../img/AoHongHaiNhi.jpg">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 9 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=P009" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/BEIGE CANDY HOODIE.jpg" alt="Sản phẩm 9 - Mặt trước">
+              <img class="img-back" src="../img/BEIGE CANDY HOODIE1.jpg" alt="Sản phẩm 9 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>NEW ITEM 9</h3>
+            <p class="price">350.000đ</p>
+            <button class="add-to-cart" data-id="P009" data-name="NEW ITEM 9" data-price="350000" data-image="../img/BEIGE CANDY HOODIE.jpg">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 10, 11, 12 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=P010" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/van1.jpg" alt="Sản phẩm 10 - Mặt trước">
+              <img class="img-back" src="../img/Vansity.jpg" alt="Sản phẩm 10 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info"><h3>NEW ITEM 10</h3><p class="price">400.000đ</p><button class="add-to-cart" data-id="P010" data-name="NEW ITEM 10" data-price="400000" data-image="../img/van1.jpg">Thêm vào giỏ</button></div>
+        </div>
+        <div class="product-card">
+          <a href="product-detail.html?id=P011" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/QuanDai.jpg" alt="Sản phẩm 11 - Mặt trước">
+              <img class="img-back" src="../img/Quandai1.jpg" alt="Sản phẩm 11 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info"><h3>NEW ITEM 11</h3><p class="price">420.000đ</p><button class="add-to-cart" data-id="P011" data-name="NEW ITEM 11" data-price="420000" data-image="../img/QuanDai.jpg">Thêm vào giỏ</button></div>
+        </div>
+        <div class="product-card">
+          <a href="product-detail.html?id=P012" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/qundo1.jpg" alt="Sản phẩm 12 - Mặt trước">
+              <img class="img-back" src="../img/quando.jpg" alt="Sản phẩm 12 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info"><h3>NEW ITEM 12</h3><p class="price">450.000đ</p><button class="add-to-cart" data-id="P012" data-name="NEW ITEM 12" data-price="450000" data-image="../img/qundo1.jpg">Thêm vào giỏ</button></div>
+        </div>
+
+      </div>
+      <button class="slider-btn next-btn" aria-label="Sản phẩm tiếp theo"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </section>
+   <div class="supertramp-slider-container animate-on-scroll">
+        <div class="swiper supertrampSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="../img/slide/sl1.jpg" alt="SUPERTRAMP Slide 1"></div>
+                <div class="swiper-slide"><img src="../img/slide/sll2.jpg" alt="SUPERTRAMP Slide 2"></div>
+                <div class="swiper-slide"><img src="../img/slide/sl3.jpg" alt="SUPERTRAMP Slide 3"></div>
+                <div class="swiper-slide"><img src="../img/slide/sll4.jpg" alt="SUPERTRAMP Slide 4"></div>
+                <div class="swiper-slide"><img src="../img/slide/store.jpg" alt="SUPERTRAMP Slide 5"></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+
+  <section  class="products">
+    <h1 class="animate-on-scroll"> SUPERTRAMP / FW 24/ OUTDOOR</h1>
+        <k class="animate-on-scroll">
+            With our SUPERTRAMP 2024, we aim to inspire creativity and bring a fresh perspective to the community, 
+            targeting individuals passionate about art and innovation.
+        </k>
+
+ 
+   
+  <div class="product-slider-container animate-on-scroll">
+      <button class="slider-btn prev-btn" aria-label="Sản phẩm trước"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="product-grid">
+        <!-- Sản phẩm 1 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=FW01" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/FW24/S - TRAVEL FOLDING CHAIR.JPG" alt="Quần BADHABITS - Mặt trước" loading="lazy" width="240" height="240">
+              <img class="img-back" src="../img/FW24/S - TRAVEL FOLDING CHAIR1.JPG" alt="Quần BADHABITS - Mặt sau" loading="lazy" width="240" height="240">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>NON STANDARD REGULAR TEE</h3>
+            <p class="price">280.000đ</p>
+            <button class="add-to-cart" data-id="FW01" data-name="S - TRAVEL FOLDING CHAIR" data-price="280000" data-image="../img/FW24/S - TRAVEL FOLDING CHAIR.JPG">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 2 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=FW02" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/FW24/S-TRAVEL FOLDING TABLE.JPG" alt="Áo Flannel - Mặt trước" loading="lazy" width="240" height="240">
+              <img class="img-back" src="../img/FW24/S-TRAVEL FOLDING TABLE1.JPG" alt="Áo Flannel - Mặt sau" loading="lazy" width="240" height="240">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>TOO.BAD.FLANNEL SHIRT</h3>
+            <p class="price">450.000đ</p>
+            <button class="add-to-cart" data-id="FW02" data-name="S-TRAVEL FOLDING TABLE" data-price="450000" data-image="../img/FW24/S-TRAVEL FOLDING TABLE.JPG">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 3 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=FW03" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/FW24/SUPERTRAMP ALL-IN-ONE BACKPACK.JPG" alt="Áo cộc tay - Mặt trước">
+              <img class="img-back" src="../img/FW24/SUPERTRAMP ALL-IN-ONE BACKPACK1.JPG" alt="Áo cộc tay - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info">
+            <h3>BASIC LOGO TEE</h3>
+            <p class="price">250.000đ</p>
+            <button class="add-to-cart" data-id="FW03" data-name="SUPERTRAMP ALL-IN-ONE BACKPACK" data-price="250000" data-image="../img/FW24/SUPERTRAMP ALL-IN-ONE BACKPACK.JPG">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+        <!-- Sản phẩm 4 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=FW04" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/FW24/SUPERTRAMP WINDBREAKER.jpg" alt="Sản phẩm 4 - Mặt trước">
+              <img class="img-back" src="../img/FW24/SUPERTRAMP WINDBREAKER1.jpg  " alt="Sản phẩm 4 - Mặt sau">
+            </div>
+          </a>                                                                                                                                                                                                                                                                                                                        
+          <div class="product-info">
+            <h3>NEW ARRIVAL HOODIE</h3>
+            <p class="price">550.000đ</p>
+            <button class="add-to-cart" data-id="FW04" data-name="SUPERTRAMP WINDBREAKER" data-price="550000" data-image="../img/FW24/SUPERTRAMP WINDBREAKER.jpg">
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+
+    <!-- Sản phẩm 10, 11, 12 -->
+        <div class="product-card">
+          <a href="product-detail.html?id=FW05" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/FW24/SUPERTRAMP MULTI-POCKETPANTS.JPG" alt="Sản phẩm 10 - Mặt trước">
+              <img class="img-back" src="../img/FW24/SUPERTRAMP WINDBREAKER.jpg" alt="Sản phẩm 10 - Mặt sau">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+            </div>
+          </a>
+          <div class="product-info"><h3>SUPERTRAMP MULTI-POCKETPANTS</h3><p class="price">400.000đ</p><button class="add-to-cart" data-id="FW05" data-name="SUPERTRAMP MULTI-POCKETPANTS" data-price="400000" data-image="../img/FW24/SUPERTRAMP MULTI-POCKETPANTS.JPG">Thêm vào giỏ</button></div>
+        </div>
+        <div class="product-card">
+          <a href="product-detail.html?id=P011" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/QuanDai.jpg" alt="Sản phẩm 11 - Mặt trước">
+              <img class="img-back" src="../img/Quandai1.jpg" alt="Sản phẩm 11 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info"><h3>NEW ITEM 11</h3><p class="price">420.000đ</p><button class="add-to-cart" data-id="P011" data-name="NEW ITEM 11" data-price="420000" data-image="../img/QuanDai.jpg">Thêm vào giỏ</button></div>
+        </div>
+        <div class="product-card">
+          <a href="product-detail.html?id=P012" class="product-link">
+            <div class="product-image">
+              <img class="img-front" src="../img/qundo1.jpg" alt="Sản phẩm 12 - Mặt trước">
+              <img class="img-back" src="../img/quando.jpg" alt="Sản phẩm 12 - Mặt sau">
+            </div>
+          </a>
+          <div class="product-info"><h3>NEW ITEM 12</h3><p class="price">450.000đ</p><button class="add-to-cart" data-id="P012" data-name="NEW ITEM 12" data-price="450000" data-image="../img/qundo1.jpg">Thêm vào giỏ</button></div>
+        </div>
+
+      </div>
+      <button class="slider-btn next-btn" aria-label="Sản phẩm tiếp theo"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+  </section>
+  <footer id="footer-section" class="animate-on-scroll">
+    <div class="footer-container">
+      <div class="footer-main">
+        <!-- Cột 1: Chính sách & Hỗ trợ -->
+        <div class="footer-column">
+          <h4>CHÍNH SÁCH & HỖ TRỢ</h4>
+          <ul>
+            <li><a href="POLICIES&SUPPORT/terms-of-service.html">Điều khoản Dịch vụ</a></li>
+            <li><a href="POLICIES&SUPPORT/privacy-policy.html">Chính sách Bảo mật</a></li>
+            <li><a href="POLICIES&SUPPORT/cookie-policy.html">Chính sách Cookie</a></li>
+            <li><a href="POLICIES&SUPPORT/refund-policy.html">Chính sách Hoàn tiền</a></li>
+            <li><a href="POLICIES&SUPPORT/faqs.html">FAQS</a></li>
+            <li><a href="POLICIES&SUPPORT/careers.html">Cơ hội Nghề nghiệp</a></li>
+          </ul>
+        </div>
+
+        <!-- Cột 2: Đăng ký & Ngôn ngữ -->
+        <div class="footer-column">
+          <h4>ĐĂNG KÝ NHẬN TIN</h4>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Nhập email của bạn">
+            <button type="submit">Đăng ký</button>
+          </form>
+          <h4 class="lang-title">NGÔN NGỮ</h4>
+          <p><a href="#" class="lang-switch" data-lang="vi">Tiếng Việt</a> / <a href="index-en.html" class="lang-switch" data-lang="en">English</a></p>
+        </div>
+
+        <!-- Cột 3: Mạng xã hội -->
+        <div class="footer-column">
+          <h4>THEO DÕI TN Store</h4>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i> FACEBOOK</a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> INSTAGRAM</a>
+            <a href="#" aria-label="Tiktok"><i class="fa-brands fa-tiktok"></i> TIKTOK</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 TN Store. Thiết kế bởi nguyentienngoc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast-notification"></div>
+
+  <!-- Floating Heart Icon & Contact Popover -->
+  <div class="contact-container">
+    <div id="contact-popover" class="contact-popover">
+        <p>Cảm ơn bạn đã yêu thích sản phẩm!</p>
+        <p class="hotline">Liên hệ: <strong>012345678</strong></p>
+    </div>
+    <button id="floating-heart-btn" class="floating-heart" title="Cảm ơn bạn!">
+        <i class="fa-solid fa-heart"></i>
+    </button>
+  </div>
+
+  <!-- Back to Top Button -->
+  <a href="#" id="back-to-top" class="back-to-top" aria-label="Quay về đầu trang" title="Quay về đầu trang"><i class="fa-solid fa-arrow-up"></i></a>
+
+  <!-- 2. Thêm JS của Swiper -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Sử dụng tệp main.js với đường dẫn chính xác -->
+  <script type="module" src="../../backend/js/main.js"></script>
+</body>
+</html>

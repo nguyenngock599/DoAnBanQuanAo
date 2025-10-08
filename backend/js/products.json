@@ -1,0 +1,146 @@
+[
+    {
+        "id": "P001",
+        "name": "NON STANDARD REGULAR TEE",
+        "price": 280000,
+        "image": "quan1.jpg",
+        "image_back": "quan1s.jpg",
+        "category": "T-Shirt"
+    },
+    {
+        "id": "P002",
+        "name": "TOO.BAD.FLANNEL SHIRT",
+        "price": 450000,
+        "image": "TOO.BAD.FLANNEL.SHIRT.JPG",
+        "image_back": "TOOBADFLANNELSHIRT2.JPG",
+        "category": "Shirt"
+    },
+    {
+        "id": "P003",
+        "name": "BASIC LOGO TEE",
+        "price": 250000,
+        "image": "aococ.jpg",
+        "image_back": "aococ1.jpg",
+        "category": "T-Shirt"
+    },
+    {
+        "id": "P004",
+        "name": "NEW ARRIVAL HOODIE",
+        "price": 550000,
+        "image": "aoxanh.jpg",
+        "image_back": "aoxanh1.jpg",
+        "category": "Hoodie"
+    },
+    {
+        "id": "P005",
+        "name": "STREET STYLE JACKET",
+        "price": 680000,
+        "image": "aocrop.jpg",
+        "image_back": "aocrop1.jpg",
+        "category": "Jacket"
+    },
+    {
+        "id": "P006",
+        "name": "STREET STYLE JACKET",
+        "price": 680000,
+        "image": "ao4.jpg",
+        "image_back": "ao4sau.jpg",
+        "category": "Jacket"
+    },
+    {
+        "id": "P007",
+        "name": "NEW ITEM 7",
+        "price": 300000,
+        "image": "ao3trc.jpg",
+        "image_back": "ao3sau.jpg",
+        "category": "T-Shirt"
+    },
+    {
+        "id": "P008",
+        "name": "NEW ITEM 8",
+        "price": 320000,
+        "image": "AoHongHaiNhi.jpg",
+        "image_back": "Honghainhisau.jpg",
+        "category": "T-Shirt"
+    },
+    {
+        "id": "P009",
+        "name": "BEIGE CANDY HOODIE",
+        "price": 350000,
+        "image": "BEIGE CANDY HOODIE.jpg",
+        "image_back": "BEIGE CANDY HOODIE1.jpg",
+        "category": "Hoodie"
+    },
+    {
+        "id": "P010",
+        "name": "VARSITY JACKET",
+        "price": 400000,
+        "image": "van1.jpg",
+        "image_back": "Vansity.jpg",
+        "category": "Jacket"
+    },
+    {
+        "id": "P011",
+        "name": "WIDE LEG PANTS",
+        "price": 420000,
+        "image": "QuanDai.jpg",
+        "image_back": "Quandai1.jpg",
+        "category": "Pants"
+    },
+    {
+        "id": "P012",
+        "name": "RED CARGO PANTS",
+        "price": 450000,
+        "image": "qundo1.jpg",
+        "image_back": "quando.jpg",
+        "category": "Pants"
+    },
+    {
+        "id": "H001",
+        "name": "BOXY HALFZIP HOODIE MOCA",
+        "price": 750000,
+        "image": "hoddi/BOXY HALFZIPHOODIE_MOCA.jpg",
+        "image_back": "hoddi/BOXY HALFZIPHOODIE_MOCA1.jpg",
+        "category": "Hoodie"
+    },
+    {
+        "id": "H002",
+        "name": "TIGER KNIT HOODIE",
+        "price": 750000,
+        "image": "hoddi/TIGER KNIT HOODIE.jpg",
+        "image_back": "hoddi/TIGER KNIT HOODIE1.jpg",
+        "category": "Hoodie"
+    },
+    {
+        "id": "H003",
+        "name": "TOO BAD, TOO LAZY RAGPLAN HOODIE",
+        "price": 750000,
+        "image": "hoddi/TOO BAD, TOO LAZY RAGPLAN HOODIE - BROWN.jpg",
+        "image_back": "hoddi/TOO BAD, TOO LAZY RAGPLAN HOODIE - BROWN1.jpg",
+        "category": "Hoodie"
+    },
+    {
+        "id": "PO01",
+        "name": "IDLE ZIP POLO",
+        "price": 750000,
+        "image": "POLO/IDLEZIPPOLO.jpg",
+        "image_back": "POLO/IDLEZIPPOLO.jpg",
+        "category": "Polo"
+    },
+    {
+        "id": "PO02",
+        "name": "PRISON POLO TEE",
+        "price": 550000,
+        "image": "POLO/PRISON POLO TEE.jpg",
+        "image_back": "POLO/PRISON POLO TEE1.jpg",
+        "category": "Polo"
+    },
+    {
+        "id": "PO03",
+        "name": "WILD POLO TEE",
+        "price": 750000,
+        "image": "POLO/WILDPOLOTEE.jpg",
+        "image_back": "POLO/WILDPOLOTEE1.jpg",
+        "category": "Polo"
+    }
+]

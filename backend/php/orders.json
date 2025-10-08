@@ -1,0 +1,125 @@
+[
+    {
+        "id": "order_68e0eab3b4c09",
+        "timestamp": "2025-10-04T11:36:51+02:00",
+        "customer": {
+            "fullName": "Nguyễn Tiến Ngọc",
+            "phone": "0123456542",
+            "address": "Hà Nam"
+        },
+        "items": [
+            {
+                "id": "FW03",
+                "name": "SUPERTRAMP ALL-IN-ONE BACKPACK",
+                "price": 250000,
+                "image": "\/DoAn1\/frontend\/img\/FW24\/SUPERTRAMP ALL-IN-ONE BACKPACK.JPG",
+                "quantity": 1
+            },
+            {
+                "id": "FW04",
+                "name": "SUPERTRAMP WINDBREAKER",
+                "price": 550000,
+                "image": "\/DoAn1\/frontend\/img\/FW24\/SUPERTRAMP WINDBREAKER.jpg",
+                "quantity": 1
+            },
+            {
+                "id": "FW05",
+                "name": "SUPERTRAMP MULTI-POCKETPANTS",
+                "price": 400000,
+                "image": "\/DoAn1\/frontend\/img\/FW24\/SUPERTRAMP MULTI-POCKETPANTS.JPG",
+                "quantity": 1
+            }
+        ],
+        "totalAmount": 1200000,
+        "userId": "nguyenngoc150505@gmail.com"
+    },
+    {
+        "id": "order_68dcde0a051d5",
+        "timestamp": "2025-10-01T09:53:46+02:00",
+        "customer": {
+            "fullName": "Nguyễn Tiến Ngọc",
+            "phone": "0123456542",
+            "address": "Hà Nam"
+        },
+        "items": [
+            {
+                "id": "TS03",
+                "name": "S-WANDERLUST GEAR TEE WHITE",
+                "price": 750000,
+                "image": "\/DoAn1\/frontend\/..\/frontend\/img\/T-Shirt\/S-WANDERLUST GEAR TEE WHITE.jpg",
+                "quantity": 1
+            },
+            {
+                "id": "P004",
+                "name": "NEW ARRIVAL HOODIE",
+                "price": 550000,
+                "image": "\/DoAn1\/frontend\/img\/aoxanh.jpg",
+                "quantity": 1
+            },
+            {
+                "id": "P003",
+                "name": "BASIC LOGO TEE",
+                "price": 250000,
+                "image": "\/DoAn1\/frontend\/img\/aococ.jpg",
+                "quantity": 1
+            },
+            {
+                "id": "P005",
+                "name": "STREET STYLE JACKET",
+                "price": 680000,
+                "image": "\/DoAn1\/frontend\/img\/aocrop.jpg",
+                "quantity": 2
+            },
+            {
+                "id": "FW04",
+                "name": "SUPERTRAMP WINDBREAKER",
+                "price": 550000,
+                "image": "\/DoAn1\/frontend\/img\/FW24\/SUPERTRAMP WINDBREAKER.jpg",
+                "quantity": 2
+            },
+            {
+                "id": "FW05",
+                "name": "SUPERTRAMP MULTI-POCKETPANTS",
+                "price": 400000,
+                "image": "\/DoAn1\/frontend\/img\/FW24\/SUPERTRAMP MULTI-POCKETPANTS.JPG",
+                "quantity": 1
+            }
+        ],
+        "totalAmount": 4410000,
+        "userId": "nguyenngoc150505@gmail.com"
+    },
+    {
+        "id": "order_68dcbdf5dbc61",
+        "timestamp": "2025-10-01T07:36:53+02:00",
+        "customer": {
+            "fullName": "Nguyễn Tiến Ngọc",
+            "phone": "0941782706",
+            "address": "Hà Nam"
+        },
+        "items": [
+            {
+                "id": "P004",
+                "name": "NEW ARRIVAL HOODIE",
+                "price": 550000,
+                "image": "..\/img\/aoxanh.jpg",
+                "quantity": 2
+            },
+            {
+                "id": "P005",
+                "name": "STREET STYLE JACKET",
+                "price": 680000,
+                "image": "..\/img\/aocrop.jpg",
+                "quantity": 2
+            },
+            {
+                "id": "FW04",
+                "name": "SUPERTRAMP WINDBREAKER",
+                "price": 550000,
+                "image": "..\/img\/FW24\/SUPERTRAMP WINDBREAKER.jpg",
+                "quantity": 2
+            }
+        ],
+        "totalAmount": 3560000,
+        "userId": "1@gmail.com"
+    }
+]

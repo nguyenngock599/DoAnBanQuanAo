@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/DoAn1/">
+  <title>Kết quả tìm kiếm - TN Store</title>
+  <link rel="stylesheet" href="frontend/css/style.css">
+  <link rel="stylesheet" href="frontend/css/category-page.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+        <a href="frontend/html/index.html" class="header__logo">
+            <img src="frontend/img/LOGO1.JPG" alt="Logo TN Store">
+        </a>
+        <nav class="header__nav">
+            <ul>
+                <li><a href="frontend/html/index.html">Trang chủ</a></li>
+                <li><a href="frontend/html/Hoodie.html">HOODIE</a></li>
+                <li><a href="frontend/html/Polo.html">POLO</a></li>
+                <li><a href="frontend/html/Shirt.html">SHIRT</a></li>
+                <li><a href="frontend/html/index.html#footer-section">Giới thiệu</a></li>
+            </ul>
+        </nav>
+        <div class="header__actions">
+            <div class="header__search-container">
+                <a href="#" aria-label="Tìm kiếm" id="search-icon"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <div class="header__search-form" id="search-form">
+                    <input type="search" id="search-input" placeholder="Tìm kiếm...">
+                </div>
+            </div>
+            <a href="frontend/html/account.html" aria-label="Tài khoản"><i class="fa-regular fa-user"></i></a>
+            <a href="frontend/html/cart.html" aria-label="Giỏ hàng" class="header__cart-icon"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count">0</span></a>
+        </div>
+    </div>
+  </header>
+
+ <main class="product-page">
+      <div class="container">
+        <h1 id="search-results-title">Kết quả tìm kiếm cho: ""</h1>
+        <div id="search-results-grid" class="product-grid-static">
+            <!-- Kết quả tìm kiếm sẽ được JS chèn vào đây -->
+        </div>
+        <div id="no-results-message" style="display: none; text-align: center; padding: 50px 0;">
+            <p>Không tìm thấy sản phẩm nào phù hợp.</p>
+        </div>
+      </div>
+  </main>
+
+  <footer id="footer-section" class="animate-on-scroll">
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-column">
+          <h4>CHÍNH SÁCH & HỖ TRỢ</h4>
+          <ul>
+            <li><a href="frontend/html/POLICIES&SUPPORT/terms-of-service.html">Điều khoản Dịch vụ</a></li>
+            <li><a href="frontend/html/POLICIES&SUPPORT/privacy-policy.html">Chính sách Bảo mật</a></li>
+            <li><a href="frontend/html/POLICIES&SUPPORT/cookie-policy.html">Chính sách Cookie</a></li>
+            <li><a href="frontend/html/POLICIES&SUPPORT/refund-policy.html">Chính sách Hoàn tiền</a></li>
+            <li><a href="frontend/html/POLICIES&SUPPORT/faqs.html">FAQS</a></li>
+            <li><a href="frontend/html/POLICIES&SUPPORT/careers.html">Cơ hội Nghề nghiệp</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>ĐĂNG KÝ NHẬN TIN</h4>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Nhập email của bạn">
+            <button type="submit">Đăng ký</button>
+          </form>
+          <h4 class="lang-title">NGÔN NGỮ</h4>
+          <p><a href="#" class="lang-switch" data-lang="vi">Tiếng Việt</a> / <a href="frontend/html/search-en.html" class="lang-switch" data-lang="en">English</a></p>
+        </div>
+        <div class="footer-column">
+          <h4>THEO DÕI TN Store</h4>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i> FACEBOOK</a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> INSTAGRAM</a>
+            <a href="#" aria-label="Tiktok"><i class="fa-brands fa-tiktok"></i> TIKTOK</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 TN Store. Thiết kế bởi nguyentienngoc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-notification" class="toast-notification"></div>
+  <a href="#" id="back-to-top" class="back-to-top" aria-label="Quay về đầu trang" title="Quay về đầu trang"><i class="fa-solid fa-arrow-up"></i></a>
+
+  <script type="module" src="backend/js/main.js"></script>
+  <script type="module" src="backend/js/search.js"></script>
+
+</body>
+</html>

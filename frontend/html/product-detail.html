@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/DoAn1/">
+  <title>Chi tiết sản phẩm - TN Store</title>
+  <link rel="stylesheet" href="frontend/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .product-detail-page { padding-top: 120px; padding-bottom: 80px; }
+    .product-detail-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    @media (min-width: 768px) {
+      .product-detail-container { grid-template-columns: 1fr 1fr; }
+    }
+    .product-detail-image img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .product-detail-info h1 { font-size: 2.5rem; margin-top: 0; margin-bottom: 15px; }
+    .product-detail-price { font-size: 2rem; color: #d50000; margin-bottom: 25px; font-weight: bold; }
+    .product-detail-description { line-height: 1.7; color: #555; margin-bottom: 30px; }
+    .add-to-cart-detail {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+        <a href="frontend/html/index.html" class="header__logo"><img src="frontend/img/LOGO1.JPG" alt="Logo TN Store"></a>
+        <nav class="header__nav">
+            <ul>
+                <li><a href="frontend/html/index.html">Trang chủ</a></li>
+                <li><a href="frontend/html/Hoodie.html">HOODIE</a></li>
+                <li><a href="frontend/html/Polo.html">POLO</a></li>
+                <li><a href="frontend/html/Shirt.html">SHIRT</a></li>
+                <li><a href="frontend/html/index.html#footer-section">Giới thiệu</a></li>
+            </ul>
+        </nav>
+        <div class="header__actions">
+            <div class="header__search-container">
+                <a href="#" aria-label="Tìm kiếm" id="search-icon"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <div class="header__search-form" id="search-form"><input type="search" id="search-input" placeholder="Tìm kiếm..."></div>
+            </div>
+            <a href="frontend/html/cart.html" aria-label="Giỏ hàng" class="header__cart-icon"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count">0</span></a>
+            <a href="frontend/html/account.html" aria-label="Tài khoản"><i class="fa-regular fa-user"></i></a>
+        </div>
+    </div>
+  </header>
+
+  <main id="product-detail-main" class="product-detail-page">
+    <!-- Nội dung chi tiết sản phẩm sẽ được JS chèn vào đây -->
+  </main>
+
+  <footer id="footer-section">
+    <!-- ... Nội dung footer của bạn ... -->
+  </footer>
+
+  <div id="toast-notification" class="toast-notification"></div>
+  <script type="module" src="backend/js/main.js"></script>
+  <script type="module" src="backend/js/product-detail.js"></script>
+</body>
+</html>
+
+```
+
+### **Bước 2: Tạo file `product-detail.js` để xử lý logic**
+
+File này sẽ lấy ID sản phẩm từ URL, tìm thông tin trong `products.json` và hiển thị lên trang.
+
+```diff
+--- /dev/null
++++ b/c:/xampp/htdocs/DoAn1/backend/js/product-detail.js
+@@ -0,0 +1,58 @@
++document.addEventListener('DOMContentLoaded', () => {
++    const mainContainer = document.getElementById('product-detail-main');
++
++    const getProductDetails = async () => {
++        // Lấy ID sản phẩm từ URL
++        const params = new URLSearchParams(window.location.search);
++        const productId = params.get('id');
++
++        if (!productId) {
++            mainContainer.innerHTML = '<div class="container"><p>Không tìm thấy sản phẩm.</p></div>';
++            return;
++        }
++
++        try {
++            const response = await fetch('../../backend/Data/products.json');
++            const allProducts = await response.json();
++            const product = allProducts.find(p => p.id === productId);
++
++            if (!product) {
++                mainContainer.innerHTML = '<div class="container"><p>Không tìm thấy sản phẩm.</p></div>';
++                return;
++            }
++
++            // Cập nhật tiêu đề trang
++            document.title = `${product.name} - TN Store`;
++
++            // Tạo HTML cho trang chi tiết
++            const productHTML = `
++                <div class="container product-detail-container">
++                    <div class="product-detail-image">
++                        <img src="${product.image}" alt="${product.name}">
++                    </div>
++                    <div class="product-detail-info">
++                        <h1>${product.name}</h1>
++                        <p class="product-detail-price">${new Intl.NumberFormat('vi-VN').format(product.price)}đ</p>
++                        <div class="product-detail-description">
++                            <p>Đây là mô tả chi tiết cho sản phẩm. Bạn có thể thêm các thông tin về chất liệu, kiểu dáng, hướng dẫn bảo quản tại đây để cung cấp thêm thông tin cho khách hàng.</p>
++                        </div>
++                        <button class="btn-primary add-to-cart add-to-cart-detail" 
++                                data-id="${product.id}" 
++                                data-name="${product.name}" 
++                                data-price="${product.price}" 
++                                data-image="${product.image}">
++                            Thêm vào giỏ hàng
++                        </button>
++                    </div>
++                </div>
++            `;
++            mainContainer.innerHTML = productHTML;
++
++        } catch (error) {
++            console.error("Lỗi tải chi tiết sản phẩm:", error);
++            mainContainer.innerHTML = '<div class="container"><p>Đã xảy ra lỗi khi tải sản phẩm.</p></div>';
++        }
++    };
++
++    getProductDetails();
++});
+
+```
+
+### **Bước 3: Cập nhật các trang danh sách sản phẩm để liên kết đến trang chi tiết**
+
+Chúng ta sẽ sửa đổi các file HTML có chứa danh sách sản phẩm (`index.html`, `Hoodie.html`, `Polo.html`, `Shirt.html`) để khi người dùng nhấp vào ảnh hoặc tên sản phẩm, họ sẽ được chuyển đến trang chi tiết.
+
+Đây là ví dụ cho file `index.html`. Bạn hãy áp dụng tương tự cho các file còn lại.
+
+```diff
+--- a/c:/xampp/htdocs/DoAn1/frontend/html/index.html
++++ b/c:/xampp/htdocs/DoAn1/frontend/html/index.html
+@@ -103,13 +103,15 @@
+       <div class="product-grid">
+         <!-- Sản phẩm 1 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/quan1.jpg" alt="Quần BADHABITS - Mặt trước" loading="lazy" width="240" height="240">
+-            <img class="img-back" src="../img/quan1s.jpg" alt="Quần BADHABITS - Mặt sau" loading="lazy" width="240" height="240">
+-          </div>
++          <a href="product-detail.html?id=P001" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/quan1.jpg" alt="Quần BADHABITS - Mặt trước" loading="lazy" width="240" height="240">
++              <img class="img-back" src="../img/quan1s.jpg" alt="Quần BADHABITS - Mặt sau" loading="lazy" width="240" height="240">
++            </div>
++            <div class="product-info-main">
++              <h3>NON STANDARD REGULAR TEE</h3>
++              <p class="price">280.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>NON STANDARD REGULAR TEE</h3>
+-            <p class="price">280.000đ</p>
+             <button class="add-to-cart" data-id="P001" data-name="NON STANDARD REGULAR TEE" data-price="280000" data-image="../img/quan1.jpg">
+               Thêm vào giỏ
+             </button>
+@@ -118,13 +120,15 @@
+ 
+         <!-- Sản phẩm 2 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/TOO.BAD.FLANNEL.SHIRT.JPG" alt="Áo Flannel - Mặt trước" loading="lazy" width="240" height="240">
+-            <img class="img-back" src="../img/TOOBADFLANNELSHIRT2.JPG" alt="Áo Flannel - Mặt sau" loading="lazy" width="240" height="240">
+-          </div>
++          <a href="product-detail.html?id=P002" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/TOO.BAD.FLANNEL.SHIRT.JPG" alt="Áo Flannel - Mặt trước" loading="lazy" width="240" height="240">
++              <img class="img-back" src="../img/TOOBADFLANNELSHIRT2.JPG" alt="Áo Flannel - Mặt sau" loading="lazy" width="240" height="240">
++            </div>
++            <div class="product-info-main">
++              <h3>TOO.BAD.FLANNEL SHIRT</h3>
++              <p class="price">450.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>TOO.BAD.FLANNEL SHIRT</h3>
+-            <p class="price">450.000đ</p>
+             <button class="add-to-cart" data-id="P002" data-name="TOO.BAD.FLANNEL SHIRT" data-price="450000" data-image="../img/TOO.BAD.FLANNEL.SHIRT.JPG">
+               Thêm vào giỏ
+             </button>
+@@ -133,13 +137,15 @@
+ 
+         <!-- Sản phẩm 3 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/aococ.jpg" alt="Áo cộc tay - Mặt trước" loading="lazy" width="240" height="240">
+-            <img class="img-back" src="../img/aococ1.jpg" alt="Áo cộc tay - Mặt sau" loading="lazy" width="240" height="240">
+-          </div>
++          <a href="product-detail.html?id=P003" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/aococ.jpg" alt="Áo cộc tay - Mặt trước" loading="lazy" width="240" height="240">
++              <img class="img-back" src="../img/aococ1.jpg" alt="Áo cộc tay - Mặt sau" loading="lazy" width="240" height="240">
++            </div>
++            <div class="product-info-main">
++              <h3>BASIC LOGO TEE</h3>
++              <p class="price">250.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>BASIC LOGO TEE</h3>
+-            <p class="price">250.000đ</p>
+             <button class="add-to-cart" data-id="P003" data-name="BASIC LOGO TEE" data-price="250000" data-image="../img/aococ.jpg">
+               Thêm vào giỏ
+             </button>
+@@ -148,13 +154,15 @@
+ 
+         <!-- Sản phẩm 4 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/aoxanh.jpg" alt="Sản phẩm 4 - Mặt trước" loading="lazy" width="240" height="240">
+-            <img class="img-back" src="../img/aoxanh1.jpg" alt="Sản phẩm 4 - Mặt sau" loading="lazy" width="240" height="240">
+-          </div>
++          <a href="product-detail.html?id=P004" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/aoxanh.jpg" alt="Sản phẩm 4 - Mặt trước" loading="lazy" width="240" height="240">
++              <img class="img-back" src="../img/aoxanh1.jpg" alt="Sản phẩm 4 - Mặt sau" loading="lazy" width="240" height="240">
++            </div>
++            <div class="product-info-main">
++              <h3>NEW ARRIVAL HOODIE</h3>
++              <p class="price">550.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>NEW ARRIVAL HOODIE</h3>
+-            <p class="price">550.000đ</p>
+             <button class="add-to-cart" data-id="P004" data-name="NEW ARRIVAL HOODIE" data-price="550000" data-image="../img/aoxanh.jpg">
+               Thêm vào giỏ
+             </button>
+@@ -163,13 +171,15 @@
+ 
+         <!-- Sản phẩm 5 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/aocrop.jpg" alt="Sản phẩm 5 - Mặt trước">
+-            <img class="img-back" src="../img/aocrop1.jpg" alt="Sản phẩm 5 - Mặt sau">
+-          </div>
++          <a href="product-detail.html?id=P005" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/aocrop.jpg" alt="Sản phẩm 5 - Mặt trước">
++              <img class="img-back" src="../img/aocrop1.jpg" alt="Sản phẩm 5 - Mặt sau">
++            </div>
++            <div class="product-info-main">
++              <h3>STREET STYLE JACKET</h3>
++              <p class="price">680.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>STREET STYLE JACKET</h3>
+-            <p class="price">680.000đ</p>
+             <button class="add-to-cart" data-id="P005" data-name="STREET STYLE JACKET" data-price="680000" data-image="../img/aocrop.jpg">
+               Thêm vào giỏ
+             </button>
+@@ -178,13 +188,15 @@
+ 
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/ao4.jpg" alt="Sản phẩm 6 - Mặt trước">
+-            <img class="img-back" src="../img/ao4sau.jpg" alt="Sản phẩm 6 - Mặt sau">
+-          </div>
++          <a href="product-detail.html?id=P006" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/ao4.jpg" alt="Sản phẩm 6 - Mặt trước">
++              <img class="img-back" src="../img/ao4sau.jpg" alt="Sản phẩm 6 - Mặt sau">
++            </div>
++            <div class="product-info-main">
++              <h3>STREET STYLE JACKET</h3>
++              <p class="price">680.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>STREET STYLE JACKET</h3>
+-            <p class="price">680.000đ</p>
+             <button class="add-to-cart" data-id="P006" data-name="STREET STYLE JACKET" data-price="680000" data-image="../img/ao4.jpg">
+               Thêm vào giỏ
+             </button>
+@@ -193,13 +205,15 @@
+ 
+         <!-- Sản phẩm 7 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/ao3trc.jpg" alt="Sản phẩm 7 - Mặt trước">
+-            <img class="img-back" src="../img/ao3sau.jpg" alt="Sản phẩm 7 - Mặt sau">
+-          </div>
++          <a href="product-detail.html?id=P007" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/ao3trc.jpg" alt="Sản phẩm 7 - Mặt trước">
++              <img class="img-back" src="../img/ao3sau.jpg" alt="Sản phẩm 7 - Mặt sau">
++            </div>
++            <div class="product-info-main">
++              <h3>NEW ITEM 7</h3>
++              <p class="price">300.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>NEW ITEM 7</h3>
+-            <p class="price">300.000đ</p>
+             <button class="add-to-cart" data-id="P007" data-name="NEW ITEM 7" data-price="300000" data-image="../img/ao3trc.jpg">
+               Thêm vào giỏ
+             </button>
+@@ -208,13 +222,15 @@
+ 
+         <!-- Sản phẩm 8 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/AoHongHaiNhi.jpg" alt="Sản phẩm 8 - Mặt trước">
+-            <img class="img-back" src="../img/Honghainhisau.jpg" alt="Sản phẩm 8 - Mặt sau">
+-          </div>
++          <a href="product-detail.html?id=P008" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/AoHongHaiNhi.jpg" alt="Sản phẩm 8 - Mặt trước">
++              <img class="img-back" src="../img/Honghainhisau.jpg" alt="Sản phẩm 8 - Mặt sau">
++            </div>
++            <div class="product-info-main">
++              <h3>NEW ITEM 8</h3>
++              <p class="price">320.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>NEW ITEM 8</h3>
+-            <p class="price">320.000đ</p>
+             <button class="add-to-cart" data-id="P008" data-name="NEW ITEM 8" data-price="320000" data-image="../img/AoHongHaiNhi.jpg">
+               Thêm vào giỏ
+             </button>
+@@ -223,13 +239,15 @@
+ 
+         <!-- Sản phẩm 9 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/BEIGE CANDY HOODIE.jpg" alt="Sản phẩm 9 - Mặt trước">
+-            <img class="img-back" src="../img/BEIGE CANDY HOODIE1.jpg" alt="Sản phẩm 9 - Mặt sau">
+-          </div>
++          <a href="product-detail.html?id=P009" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/BEIGE CANDY HOODIE.jpg" alt="Sản phẩm 9 - Mặt trước">
++              <img class="img-back" src="../img/BEIGE CANDY HOODIE1.jpg" alt="Sản phẩm 9 - Mặt sau">
++            </div>
++            <div class="product-info-main">
++              <h3>NEW ITEM 9</h3>
++              <p class="price">350.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>NEW ITEM 9</h3>
+-            <p class="price">350.000đ</p>
+             <button class="add-to-cart" data-id="P009" data-name="NEW ITEM 9" data-price="350000" data-image="../img/BEIGE CANDY HOODIE.jpg">
+               Thêm vào giỏ
+             </button>
+@@ -238,25 +256,31 @@
+ 
+         <!-- Sản phẩm 10, 11, 12 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/van1.jpg" alt="Sản phẩm 10 - Mặt trước">
+-            <img class="img-back" src="../img/Vansity.jpg" alt="Sản phẩm 10 - Mặt sau">
+-          </div>
+-          <div class="product-info"><h3>NEW ITEM 10</h3><p class="price">400.000đ</p><button class="add-to-cart" data-id="P010" data-name="NEW ITEM 10" data-price="400000" data-image="../img/van1.jpg">Thêm vào giỏ</button></div>
++          <a href="product-detail.html?id=P010" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/van1.jpg" alt="Sản phẩm 10 - Mặt trước">
++              <img class="img-back" src="../img/Vansity.jpg" alt="Sản phẩm 10 - Mặt sau">
++            </div>
++            <div class="product-info-main"><h3>NEW ITEM 10</h3><p class="price">400.000đ</p></div>
++          </a>
++          <div class="product-info"><button class="add-to-cart" data-id="P010" data-name="NEW ITEM 10" data-price="400000" data-image="../img/van1.jpg">Thêm vào giỏ</button></div>
+         </div>
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/QuanDai.jpg" alt="Sản phẩm 11 - Mặt trước">
+-            <img class="img-back" src="../img/Quandai1.jpg" alt="Sản phẩm 11 - Mặt sau">
+-          </div>
+-          <div class="product-info"><h3>NEW ITEM 11</h3><p class="price">420.000đ</p><button class="add-to-cart" data-id="P011" data-name="NEW ITEM 11" data-price="420000" data-image="../img/QuanDai.jpg">Thêm vào giỏ</button></div>
++          <a href="product-detail.html?id=P011" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/QuanDai.jpg" alt="Sản phẩm 11 - Mặt trước">
++              <img class="img-back" src="../img/Quandai1.jpg" alt="Sản phẩm 11 - Mặt sau">
++            </div>
++            <div class="product-info-main"><h3>NEW ITEM 11</h3><p class="price">420.000đ</p></div>
++          </a>
++          <div class="product-info"><button class="add-to-cart" data-id="P011" data-name="NEW ITEM 11" data-price="420000" data-image="../img/QuanDai.jpg">Thêm vào giỏ</button></div>
+         </div>
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/qundo1.jpg" alt="Sản phẩm 12 - Mặt trước">
+-            <img class="img-back" src="../img/quando.jpg" alt="Sản phẩm 12 - Mặt sau">
+-          </div>
+-          <div class="product-info"><h3>NEW ITEM 12</h3><p class="price">450.000đ</p><button class="add-to-cart" data-id="P012" data-name="NEW ITEM 12" data-price="450000" data-image="../img/qundo1.jpg">Thêm vào giỏ</button></div>
++          <a href="product-detail.html?id=P012" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/qundo1.jpg" alt="Sản phẩm 12 - Mặt trước">
++              <img class="img-back" src="../img/quando.jpg" alt="Sản phẩm 12 - Mặt sau">
++            </div>
++            <div class="product-info-main"><h3>NEW ITEM 12</h3><p class="price">450.000đ</p></div>
++          </a>
++          <div class="product-info"><button class="add-to-cart" data-id="P012" data-name="NEW ITEM 12" data-price="450000" data-image="../img/qundo1.jpg">Thêm vào giỏ</button></div>
+         </div>
+ 
+       </div>
+@@ -282,13 +306,15 @@
+       <div class="product-grid">
+         <!-- Sản phẩm 1 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/FW24/S - TRAVEL FOLDING CHAIR.JPG" alt="Quần BADHABITS - Mặt trước" loading="lazy" width="240" height="240">
+-            <img class="img-back" src="../img/FW24/S - TRAVEL FOLDING CHAIR1.JPG" alt="Quần BADHABITS - Mặt sau" loading="lazy" width="240" height="240">
+-          </div>
++          <a href="product-detail.html?id=FW01" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/FW24/S - TRAVEL FOLDING CHAIR.JPG" alt="Quần BADHABITS - Mặt trước" loading="lazy" width="240" height="240">
++              <img class="img-back" src="../img/FW24/S - TRAVEL FOLDING CHAIR1.JPG" alt="Quần BADHABITS - Mặt sau" loading="lazy" width="240" height="240">
++            </div>
++            <div class="product-info-main">
++              <h3>NON STANDARD REGULAR TEE</h3>
++              <p class="price">280.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>NON STANDARD REGULAR TEE</h3>
+-            <p class="price">280.000đ</p>
+             <button class="add-to-cart" data-id="FW01" data-name="S - TRAVEL FOLDING CHAIR" data-price="280000" data-image="../img/FW24/S - TRAVEL FOLDING CHAIR.JPG">
+               Thêm vào giỏ
+             </button>
+@@ -297,13 +323,15 @@
+ 
+         <!-- Sản phẩm 2 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/FW24/S-TRAVEL FOLDING TABLE.JPG" alt="Áo Flannel - Mặt trước" loading="lazy" width="240" height="240">
+-            <img class="img-back" src="../img/FW24/S-TRAVEL FOLDING TABLE1.JPG" alt="Áo Flannel - Mặt sau" loading="lazy" width="240" height="240">
+-          </div>
++          <a href="product-detail.html?id=FW02" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/FW24/S-TRAVEL FOLDING TABLE.JPG" alt="Áo Flannel - Mặt trước" loading="lazy" width="240" height="240">
++              <img class="img-back" src="../img/FW24/S-TRAVEL FOLDING TABLE1.JPG" alt="Áo Flannel - Mặt sau" loading="lazy" width="240" height="240">
++            </div>
++            <div class="product-info-main">
++              <h3>TOO.BAD.FLANNEL SHIRT</h3>
++              <p class="price">450.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>TOO.BAD.FLANNEL SHIRT</h3>
+-            <p class="price">450.000đ</p>
+             <button class="add-to-cart" data-id="FW02" data-name="S-TRAVEL FOLDING TABLE" data-price="450000" data-image="../img/FW24/S-TRAVEL FOLDING TABLE.JPG">
+               Thêm vào giỏ
+             </button>
+@@ -312,13 +340,15 @@
+ 
+         <!-- Sản phẩm 3 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/FW24/SUPERTRAMP ALL-IN-ONE BACKPACK.JPG" alt="Áo cộc tay - Mặt trước">
+-            <img class="img-back" src="../img/FW24/SUPERTRAMP ALL-IN-ONE BACKPACK1.JPG" alt="Áo cộc tay - Mặt sau">
+-          </div>
++          <a href="product-detail.html?id=FW03" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/FW24/SUPERTRAMP ALL-IN-ONE BACKPACK.JPG" alt="Áo cộc tay - Mặt trước">
++              <img class="img-back" src="../img/FW24/SUPERTRAMP ALL-IN-ONE BACKPACK1.JPG" alt="Áo cộc tay - Mặt sau">
++            </div>
++            <div class="product-info-main">
++              <h3>BASIC LOGO TEE</h3>
++              <p class="price">250.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>BASIC LOGO TEE</h3>
+-            <p class="price">250.000đ</p>
+             <button class="add-to-cart" data-id="FW03" data-name="SUPERTRAMP ALL-IN-ONE BACKPACK" data-price="250000" data-image="../img/FW24/SUPERTRAMP ALL-IN-ONE BACKPACK.JPG">
+               Thêm vào giỏ
+             </button>
+@@ -327,13 +357,15 @@
+ 
+         <!-- Sản phẩm 4 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/FW24/SUPERTRAMP WINDBREAKER.jpg" alt="Sản phẩm 4 - Mặt trước">
+-            <img class="img-back" src="../img/FW24/SUPERTRAMP WINDBREAKER1.jpg  " alt="Sản phẩm 4 - Mặt sau">
+-          </div>                                                                                                                                                                                                                                                                                                                        
++          <a href="product-detail.html?id=FW04" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/FW24/SUPERTRAMP WINDBREAKER.jpg" alt="Sản phẩm 4 - Mặt trước">
++              <img class="img-back" src="../img/FW24/SUPERTRAMP WINDBREAKER1.jpg  " alt="Sản phẩm 4 - Mặt sau">
++            </div>
++            <div class="product-info-main">
++              <h3>NEW ARRIVAL HOODIE</h3>
++              <p class="price">550.000đ</p>
++            </div>
++          </a>
+           <div class="product-info">
+-            <h3>NEW ARRIVAL HOODIE</h3>
+-            <p class="price">550.000đ</p>
+             <button class="add-to-cart" data-id="FW04" data-name="SUPERTRAMP WINDBREAKER" data-price="550000" data-image="../img/FW24/SUPERTRAMP WINDBREAKER.jpg">
+               Thêm vào giỏ
+             </button>
+@@ -342,25 +374,31 @@
+ 
+     <!-- Sản phẩm 10, 11, 12 -->
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/FW24/SUPERTRAMP MULTI-POCKETPANTS.JPG" alt="Sản phẩm 10 - Mặt trước">
+-            <img class="img-back" src="../img/FW24/SUPERTRAMP WINDBREAKER.jpg" alt="Sản phẩm 10 - Mặt sau">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+-          </div>
+-          <div class="product-info"><h3>SUPERTRAMP MULTI-POCKETPANTS</h3><p class="price">400.000đ</p><button class="add-to-cart" data-id="FW05" data-name="SUPERTRAMP MULTI-POCKETPANTS" data-price="400000" data-image="../img/FW24/SUPERTRAMP MULTI-POCKETPANTS.JPG">Thêm vào giỏ</button></div>
++          <a href="product-detail.html?id=FW05" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/FW24/SUPERTRAMP MULTI-POCKETPANTS.JPG" alt="Sản phẩm 10 - Mặt trước">
++              <img class="img-back" src="../img/FW24/SUPERTRAMP WINDBREAKER.jpg" alt="Sản phẩm 10 - Mặt sau">
++            </div>
++            <div class="product-info-main"><h3>SUPERTRAMP MULTI-POCKETPANTS</h3><p class="price">400.000đ</p></div>
++          </a>
++          <div class="product-info"><button class="add-to-cart" data-id="FW05" data-name="SUPERTRAMP MULTI-POCKETPANTS" data-price="400000" data-image="../img/FW24/SUPERTRAMP MULTI-POCKETPANTS.JPG">Thêm vào giỏ</button></div>
+         </div>
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/QuanDai.jpg" alt="Sản phẩm 11 - Mặt trước">
+-            <img class="img-back" src="../img/Quandai1.jpg" alt="Sản phẩm 11 - Mặt sau">
+-          </div>
+-          <div class="product-info"><h3>NEW ITEM 11</h3><p class="price">420.000đ</p><button class="add-to-cart" data-id="P011" data-name="NEW ITEM 11" data-price="420000" data-image="../img/QuanDai.jpg">Thêm vào giỏ</button></div>
++          <a href="product-detail.html?id=P011" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/QuanDai.jpg" alt="Sản phẩm 11 - Mặt trước">
++              <img class="img-back" src="../img/Quandai1.jpg" alt="Sản phẩm 11 - Mặt sau">
++            </div>
++            <div class="product-info-main"><h3>NEW ITEM 11</h3><p class="price">420.000đ</p></div>
++          </a>
++          <div class="product-info"><button class="add-to-cart" data-id="P011" data-name="NEW ITEM 11" data-price="420000" data-image="../img/QuanDai.jpg">Thêm vào giỏ</button></div>
+         </div>
+         <div class="product-card">
+-          <div class="product-image">
+-            <img class="img-front" src="../img/qundo1.jpg" alt="Sản phẩm 12 - Mặt trước">
+-            <img class="img-back" src="../img/quando.jpg" alt="Sản phẩm 12 - Mặt sau">
+-          </div>
+-          <div class="product-info"><h3>NEW ITEM 12</h3><p class="price">450.000đ</p><button class="add-to-cart" data-id="P012" data-name="NEW ITEM 12" data-price="450000" data-image="../img/qundo1.jpg">Thêm vào giỏ</button></div>
++          <a href="product-detail.html?id=P012" class="product-link">
++            <div class="product-image">
++              <img class="img-front" src="../img/qundo1.jpg" alt="Sản phẩm 12 - Mặt trước">
++              <img class="img-back" src="../img/quando.jpg" alt="Sản phẩm 12 - Mặt sau">
++            </div>
++            <div class="product-info-main"><h3>NEW ITEM 12</h3><p class="price">450.000đ</p></div>
++          </a>
++          <div class="product-info"><button class="add-to-cart" data-id="P012" data-name="NEW ITEM 12" data-price="450000" data-image="../img/qundo1.jpg">Thêm vào giỏ</button></div>
+         </div>
+ 
+       </div>
+
+```
+
+### **Bước 4: Thêm CSS để định dạng liên kết sản phẩm**
+
+Cuối cùng, thêm đoạn CSS này vào file `style.css` để đảm bảo các thẻ `<a>` mới không làm hỏng giao diện.
+
+```diff
+--- a/c:/xampp/htdocs/DoAn1/frontend/css/style.css
++++ b/c:/xampp/htdocs/DoAn1/frontend/css/style.css
+@@ -608,6 +608,18 @@
+   transform: scale(1.05); /* Phóng to nhẹ khi hover */
+ }
+ 
++/* Định dạng cho thẻ a bao quanh sản phẩm */
++.product-link {
++  text-decoration: none;
++  color: inherit;
++  display: flex;
++  flex-direction: column;
++  flex-grow: 1;
++}
++.product-info-main {
++  padding: 15px;
++}
++
+ /* --- Xóa bỏ responsive của grid cũ --- */
+ 
+ 
+
+```
+
+Sau khi hoàn thành các bước trên, bạn có thể nhấp vào bất kỳ sản phẩm nào trên trang chủ để xem trang chi tiết của nó.
+
+Chúc bạn thành công với bước phát triển tiếp theo!
+
+<!--
+[PROMPT_SUGGESTION]Làm thế nào để thêm chức năng tìm kiếm sản phẩm trên thanh search?[/PROMPT_SUGGESTION]
+[PROMPT_SUGGESTION]Gợi ý cách thêm chức năng quản lý sản phẩm (thêm/sửa/xóa) cho trang Admin.[/PROMPT_SUGGESTION]
+-->

@@ -1,0 +1,15 @@
+{
+  "name": "doan1-backend",
+  "version": "1.0.0",
+  "description": "Backend server cho dự án Đồ Án 1",
+  "main": "js/server.js",
+  "scripts": {
+    "start": "node js/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "nguyentienngoc",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

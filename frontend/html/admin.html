@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f4f6f9; }
+        .admin-page { padding-top: 100px; padding-bottom: 50px; } /* Tăng padding-top để chừa không gian cho header */
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Login Form Styles */
+        .login-container { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); max-width: 400px; margin: 50px auto; text-align: center; }
+        .login-container h1 { margin-bottom: 30px; }
+        .login-container input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .login-container button { width: 100%; padding: 12px; background-color: #000; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+
+        /* Order List Styles */
+        #admin-orders-view h1 { text-align: center; margin-bottom: 30px; }
+        .order-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 20px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-left: 5px solid #000; transition: box-shadow 0.3s ease; }
+        .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 15px; }
+        .order-header h3 { margin: 0; font-size: 1.1rem; }
+        .order-header .delete-order-btn { background: none; border: none; font-size: 1.1rem; color: #888; cursor: pointer; transition: color 0.3s; }
+        .order-header .delete-order-btn:hover { color: #d50000; }
+        .order-header h3 span { font-weight: normal; color: #666; }
+        .order-customer-info p { margin: 8px 0; display: flex; align-items: center; gap: 10px; color: #333; }
+        .order-customer-info i { color: #555; width: 16px; text-align: center; }
+        .order-items-list .order-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee; }
+        .order-total { text-align: right; margin-top: 15px; font-weight: bold; font-size: 1.2rem; color: #d50000; }
+
+        /* Admin Header */
+        .admin-header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: fixed;
+            top: 0; left: 0; width: 100%; z-index: 100;
+        }
+        .admin-header .container { display: flex; justify-content: space-between; align-items: center; }
+        .admin-header .header-left { display: flex; align-items: center; gap: 20px; }
+        .admin-header .header-logo { height: 35px; }
+        .admin-header .header__nav ul { display: flex; list-style: none; gap: 25px; margin: 0; padding: 0; }
+        .admin-header .header__nav a { text-decoration: none; color: #333; font-weight: bold; }
+        .admin-header .header__nav a:hover { color: #000; }
+        #admin-header-actions { display: flex; align-items: center; gap: 15px; }
+        #admin-logout-btn {
+            background: #d50000;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Pagination Styles */
+        .pagination-controls { text-align: center; margin-top: 30px; }
+        .pagination-controls button {
+            background: #fff; border: 1px solid #ccc; color: #333;
+            padding: 8px 12px; margin: 0 4px; cursor: pointer;
+            border-radius: 4px; transition: background-color 0.3s, color 0.3s;
+        }
+        .pagination-controls button:hover { background-color: #f0f0f0; }
+        .pagination-controls button.active { background-color: #000; color: #fff; border-color: #000; }
+        .pagination-controls button:disabled { background-color: #e9ecef; cursor: not-allowed; opacity: 0.7; }
+
+
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-left">
+                <a href="index.html"><img src="../img/LOGO1.JPG" alt="Logo" class="header-logo"></a>
+                <nav class="header__nav" id="admin-nav" style="display: none;">
+                    <ul>
+                        <li><a href="dashboard.html">Bảng điều khiển</a></li>
+                        <li><a href="admin.html">Quản lý Đơn hàng</a></li>
+                        <li><a href="user-management.html">Quản lý Người dùng</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div id="admin-header-actions" style="display: none;">
+                <span id="admin-welcome-msg"></span>
+                <button id="admin-logout-btn">Đăng xuất</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-page">
+        <!-- Phần này sẽ hiển thị nếu chưa đăng nhập -->
+        <div id="admin-login-view" style="display: none;">
+            <div class="login-container">
+                <h1>Đăng nhập Quản trị</h1>
+                <form id="admin-login-form">
+                    <input type="email" name="email" placeholder="Email quản trị" required value="admin@gmail.com">
+                    <input type="password" name="password" placeholder="Mật khẩu" required>
+                    <button type="submit">Đăng nhập</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Phần này sẽ hiển thị sau khi đăng nhập thành công -->
+        <div id="admin-orders-view" class="container" style="display: none;">
+            <h1>Danh sách Đơn hàng</h1>
+            <div id="orders-list-container">
+                <!-- Đơn hàng sẽ được tải vào đây -->
+            </div>
+            <div id="pagination-controls" class="pagination-controls">
+                <!-- Các nút phân trang sẽ được tạo ở đây -->
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-notification" class="toast-notification"></div>
+    <!-- Back to Top Button -->
+  <a href="#" id="back-to-top" class="back-to-top" aria-label="Quay về đầu trang" title="Quay về đầu trang"><i class="fa-solid fa-arrow-up"></i></a>
+      <div class="contact-container">
+    <div id="contact-popover" class="contact-popover">
+        <p>Cảm ơn bạn đã yêu thích sản phẩm!</p>
+        <p class="hotline">Liên hệ: <strong>012345678</strong></p>
+    </div>
+    <button id="floating-heart-btn" class="floating-heart" title="Cảm ơn bạn!">
+        <i class="fa-solid fa-heart"></i>
+    </button>
+  </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const loginView = document.getElementById('admin-login-view');
+            const ordersView = document.getElementById('admin-orders-view');
+            let currentPage = 1; // Biến theo dõi trang hiện tại
+
+            // Hàm hiển thị thông báo
+            const showToast = (message, isError = false) => {
+                const toast = document.getElementById('toast-notification');
+                toast.textContent = message;
+                toast.className = `toast-notification show ${isError ? 'error' : ''}`;
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            };
+
+            // Hàm tải và hiển thị đơn hàng theo trang
+            const loadOrders = async (page = 1) => {
+                try {
+                    currentPage = page;
+                    // Thêm cache-busting query parameter để đảm bảo luôn lấy dữ liệu mới nhất
+                    const response = await fetch(`../../backend/php/get_orders.php?page=${page}&limit=5&_=${new Date().getTime()}`);
+                    if (!response.ok) throw new Error('Không có quyền truy cập hoặc lỗi server.');
+                    
+                    const data = await response.json();
+                    const container = document.getElementById('orders-list-container');
+                    
+                    if (data.orders.length === 0) {
+                        container.innerHTML = '<p>Chưa có đơn hàng nào.</p>';
+                    } else {
+                        container.innerHTML = data.orders.map(order => `
+                            <div class="order-card" data-order-id="${order.id}">
+                                <div class="order-header">
+                                    <div>
+                                        <h3>Mã đơn: <span>#${order.id.slice(-6).toUpperCase()}</span></h3>
+                                        <small><i class="fa-regular fa-clock"></i> ${new Date(order.timestamp).toLocaleString('vi-VN')}</small>
+                                    </div>
+                                    <button class="delete-order-btn" title="Xóa đơn hàng"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                                <div class="order-customer-info">
+                                    <p><i class="fa-regular fa-user"></i> <strong>Khách hàng:</strong> ${order.customer.fullName}</p>
+                                    <p><i class="fa-solid fa-phone"></i> <strong>Điện thoại:</strong> ${order.customer.phone}</p>
+                                    <p><i class="fa-solid fa-map-marker-alt"></i> <strong>Địa chỉ:</strong> ${order.customer.address}</p>
+                                </div>
+                                <h4>Sản phẩm:</h4>
+                                <div class="order-items-list">
+                                    ${order.items.map(item => `
+                                        <div class="order-item">
+                                            <span>${item.name} (x${item.quantity})</span>
+                                            <span>${new Intl.NumberFormat('vi-VN').format(item.price * item.quantity)}đ</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="order-total">Tổng cộng: ${new Intl.NumberFormat('vi-VN').format(order.totalAmount)}đ</div>
+                            </div>
+                        `).join('');
+                    }
+                    renderPagination(data.pagination);
+                } catch (error) {
+                    console.error('Lỗi tải đơn hàng:', error);
+                    ordersView.innerHTML = '<h1>Lỗi</h1><p>Không thể tải dữ liệu đơn hàng.</p>';
+                }
+            };
+
+            // Hàm tạo các nút phân trang
+            const renderPagination = (pagination) => {
+                const { currentPage, totalPages } = pagination;
+                const paginationContainer = document.getElementById('pagination-controls');
+                if (totalPages <= 1) {
+                    paginationContainer.innerHTML = '';
+                    return;
+                }
+
+                let buttonsHTML = '';
+                // Nút "Trang trước"
+                buttonsHTML += `<button data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}>&laquo; Trước</button>`;
+
+                // Các nút số trang
+                for (let i = 1; i <= totalPages; i++) {
+                    buttonsHTML += `<button data-page="${i}" class="${i === currentPage ? 'active' : ''}">${i}</button>`;
+                }
+
+                // Nút "Trang sau"
+                buttonsHTML += `<button data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>Sau &raquo;</button>`;
+
+                paginationContainer.innerHTML = buttonsHTML;
+
+                // Gắn sự kiện click cho các nút
+                paginationContainer.querySelectorAll('button').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const page = parseInt(button.dataset.page);
+                        if (!isNaN(page)) loadOrders(page);
+                    });
+                });
+            };
+
+            // Kiểm tra session khi tải trang
+            try {
+                const sessionResponse = await fetch('../../backend/php/check_session.php');
+                const sessionData = await sessionResponse.json();
+
+                const adminNav = document.getElementById('admin-nav');
+                const headerActions = document.getElementById('admin-header-actions');
+                const welcomeMsg = document.getElementById('admin-welcome-msg');
+
+                if (sessionData.loggedIn && sessionData.role === 'admin') {
+                    ordersView.style.display = 'block';
+                    headerActions.style.display = 'flex';
+                    adminNav.style.display = 'block'; // Hiện nav khi admin đã đăng nhập
+                    welcomeMsg.textContent = `Chào, ${sessionData.firstName}!`;
+                    loadOrders();
+
+                    // Tự động kiểm tra đơn hàng mới mỗi 10 giây
+                    setInterval(() => loadOrders(currentPage), 10000); 
+                } else {
+                    loginView.style.display = 'block';
+                }
+            } catch (error) {
+                loginView.style.display = 'block';
+            }
+
+            // Xử lý nút đăng xuất
+            const logoutBtn = document.getElementById('admin-logout-btn');
+            logoutBtn.addEventListener('click', async () => {
+                await fetch('../../backend/php/logout.php');
+                showToast('Bạn đã đăng xuất.');
+                setTimeout(() => { window.location.href = 'admin.html'; }, 1500);
+            });
+
+            // Xử lý form đăng nhập
+            const loginForm = document.getElementById('admin-login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(loginForm);
+                    const data = Object.fromEntries(formData.entries());
+
+                    const response = await fetch('../../backend/php/login.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await response.json();
+                    showToast(result.message, !result.success);
+
+                    if (result.success && result.redirect.includes('admin.html')) {
+                        setTimeout(() => window.location.reload(), 1500);
+                    }
+                });
+            }
+
+            // Xử lý sự kiện click trên toàn bộ khu vực đơn hàng
+            if (ordersView) {
+                ordersView.addEventListener('click', async (e) => {
+                    const deleteBtn = e.target.closest('.delete-order-btn');
+                    if (deleteBtn) {
+                        const orderCard = deleteBtn.closest('.order-card');
+                        const orderId = orderCard.dataset.orderId;
+
+                        if (confirm(`Bạn có chắc chắn muốn xóa đơn hàng #${orderId.slice(-6).toUpperCase()} không?`)) {
+                            try {
+                                const response = await fetch('../../backend/php/delete_order.php', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ id: orderId })
+                                });
+                                const result = await response.json();
+                                showToast(result.message, !result.success);
+                                if (result.success) {
+                                    loadOrders(currentPage); // Tải lại trang hiện tại
+                                }
+                            } catch (error) { showToast('Lỗi kết nối khi xóa đơn hàng.', true); }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

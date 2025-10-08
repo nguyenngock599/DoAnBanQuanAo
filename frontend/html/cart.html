@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng - TN Store</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="cart-page-body">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+        <!-- 1. Logo (bên trái) -->
+        <a href="index.html" class="header__logo">
+            <img src="../img/LOGO1.JPG" alt="Logo Tn Store">
+        </a>
+        <!-- 2. Navbar (ở giữa) -->
+        <nav class="header__nav">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="Hoodie.html">HOODIE</a></li>
+                <li><a href="Polo.html">POLO</a></li>
+                <li><a href="Shirt.html">SHIRT</a></li>
+                <li><a href="#footer-section">Giới thiệu</a></li>
+            </ul>
+        </nav>
+        <!-- 3. Các biểu tượng chức năng (bên phải) -->
+        <div class="header__actions">
+            <div class="header__search-container">
+                <a href="#" aria-label="Tìm kiếm" id="search-icon"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <div class="header__search-form" id="search-form">
+                    <input type="search" id="search-input" placeholder="Tìm kiếm...">
+                </div>
+            </div>
+            <a href="cart.html" aria-label="Giỏ hàng" class="header__cart-icon"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count">0</span></a>
+            <a href="account.html" aria-label="Tài khoản"><i class="fa-regular fa-user"></i></a>
+        </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG TRANG GIỎ HÀNG -->
+  <main class="cart-page">
+    <div class="container">
+      <h1>Giỏ hàng của bạn</h1>
+      <div class="cart-page-actions">
+        <!-- Nút này sẽ được JS hiển thị nếu người dùng đã đăng nhập -->
+        <a href="order-history.html" id="order-history-link" class="btn-secondary" style="display: none;">Xem Lịch sử đơn hàng</a>
+      </div>
+
+      <!-- Hiển thị khi giỏ hàng trống -->
+      <div class="cart-empty" id="cart-empty">
+        <p>Giỏ hàng của bạn hiện đang trống.</p>
+        <a href="index.html" class="btn-primary">Tiếp tục mua sắm</a>
+      </div>
+
+      <!-- Hiển thị khi có sản phẩm trong giỏ -->
+      <div class="cart-content" id="cart-content">
+        <div class="cart-items" id="cart-items-list">
+          <!-- Tiêu đề và các sản phẩm trong giỏ hàng sẽ được JS chèn vào đây -->
+        </div>
+        <div class="cart-summary">
+          <h2>Tóm tắt đơn hàng</h2>
+          <div class="cart-total">
+            <span>Tổng cộng</span> <span id="cart-subtotal">0đ</span></div>
+          <button class="btn-checkout">Thanh toán</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL THANH TOÁN -->
+  <div id="checkout-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>Thông tin thanh toán</h2>
+      <form id="checkout-form">
+        <div class="form-group">
+          <label for="fullName">Họ và tên</label>
+          <input type="text" id="fullName" name="fullName" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Số điện thoại</label>
+          <input type="tel" id="phone" name="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Địa chỉ</label>
+          <input type="text" id="address" name="address" required>
+        </div>
+        <div class="order-summary">
+          <h4>Tóm tắt đơn hàng</h4>
+          <div id="modal-order-summary-items"></div>
+          <div class="modal-order-total"><strong>Tổng cộng:</strong> <span id="modal-order-total-amount">0đ</span></div>
+        </div>
+        <button type="submit" class="btn-primary btn-confirm-order">Xác nhận đặt hàng</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="footer-section" class="animate-on-scroll">
+    <div class="footer-container">
+      <div class="footer-main">
+        <!-- Cột 1: Chính sách & Hỗ trợ -->
+        <div class="footer-column">
+          <h4>CHÍNH SÁCH & HỖ TRỢ</h4>
+          <ul>
+            <li><a href="POLICIES&SUPPORT/terms-of-service.html">Điều khoản Dịch vụ</a></li>
+            <li><a href="POLICIES&SUPPORT/privacy-policy.html">Chính sách Bảo mật</a></li>
+            <li><a href="POLICIES&SUPPORT/cookie-policy.html">Chính sách Cookie</a></li>
+            <li><a href="POLICIES&SUPPORT/refund-policy.html">Chính sách Hoàn tiền</a></li>
+            <li><a href="POLICIES&SUPPORT/faqs.html">FAQS</a></li>
+            <li><a href="POLICIES&SUPPORT/careers.html">Cơ hội Nghề nghiệp</a></li>
+          </ul>
+        </div>
+        <!-- Cột 2: Đăng ký & Ngôn ngữ -->
+        <div class="footer-column">
+          <h4>ĐĂNG KÝ NHẬN TIN</h4>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Nhập email của bạn">
+            <button type="submit">Đăng ký</button>
+          </form>
+          <h4 class="lang-title">NGÔN NGỮ</h4>
+          <p><a href="#" class="lang-switch" data-lang="vi">Tiếng Việt</a> / <a href="#" class="lang-switch" data-lang="en">English</a></p>
+        </div>
+
+        <!-- Cột 3: Mạng xã hội -->
+        <div class="footer-column">
+          <h4>THEO DÕI TN Store</h4>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i> FACEBOOK</a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> INSTAGRAM</a>
+            <a href="#" aria-label="Tiktok"><i class="fa-brands fa-tiktok"></i> TIKTOK</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 TN Store. Thiết kế bởi nguyentienngoc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast-notification"></div>
+  <!-- Back to Top Button -->
+  <a href="#" id="back-to-top" class="back-to-top" aria-label="Quay về đầu trang" title="Quay về đầu trang"><i class="fa-solid fa-arrow-up"></i></a>
+
+  <!-- Sử dụng tệp main.js với đường dẫn chính xác -->
+  <script type="module" src="../../backend/js/main.js"></script>
+</body>
+</html>

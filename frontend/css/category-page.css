@@ -1,0 +1,102 @@
+/* ================================================== */
+/* ===   GENERAL STYLES FOR CATEGORY PAGES        === */
+/* ================================================== */
+
+.product-page {
+    padding-top: 120px;
+    padding-bottom: 80px;
+}
+
+.product-page h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* ================================================== */
+/* ===   STYLES FOR PRODUCT CARD ON CATEGORY PAGE === */
+/* ================================================== */
+
+/* Container cho ảnh, làm gốc cho các lớp phủ */
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+    /* Bỏ border-radius và margin-bottom vì product-card đã có */
+}
+
+/* Lớp phủ chứa nút "Xem nhanh", ẩn ban đầu */
+.product-actions-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.1); /* Lớp phủ tối nhẹ khi hover */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-actions-overlay {
+    opacity: 1;
+}
+
+/* Nút "Xem nhanh" */
+.quick-view-btn {
+    background-color: #fff;
+    color: #000;
+    padding: 10px 25px;
+    border: 1px solid #fff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+    transform: translateY(10px); /* Hiệu ứng trượt lên nhẹ */
+    opacity: 0;
+}
+
+.product-card:hover .quick-view-btn {
+    transform: translateY(0);
+    opacity: 1;
+    transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s; /* Thêm delay nhỏ */
+}
+
+/* Tên sản phẩm */
+.product-info .product-name a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 1rem;
+}
+
+/* Khu vực tùy chọn (màu sắc, size) */
+.product-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* Tùy chọn màu sắc */
+.product-colors span {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #A5927E; /* Màu Moca tượng trưng */
+    border: 1px solid #ddd;
+}
+
+/* Tùy chọn kích cỡ */
+.product-sizes span {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #888;
+    margin-left: 5px;
+}
+
+/* Ghi đè lại CSS cũ để nút "add-to-cart" gốc bị ẩn đi */
+.product-grid-static .product-card .product-info > .add-to-cart {
+    display: none;
+}
